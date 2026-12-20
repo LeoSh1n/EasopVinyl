@@ -1,0 +1,6 @@
+{
+  "name": "EasopVinyl",
+  "description": "유튜브 오디오 전용 3D LP 턴테이블과 제목·가수 별자리 음악 플레이어",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

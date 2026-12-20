@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Noto Sans KR", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #060608;
+  --bg-surface: #0e0e12;
+  --bg-elevated: #15151b;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --accent-crimson: #e11d48;
+  --accent-glow: rgba(225, 29, 72, 0.28);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: #060608;
+  color: #f4f4f6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-record-spinning {
+  animation: vinyl-spin 6.5s linear infinite;
+  animation-play-state: running;
+}
+
+.vinyl-record-paused {
+  animation: vinyl-spin 6.5s linear infinite;
+  animation-play-state: paused;
+}
+
+/* Custom subtle range slider for seek, volume, and constellation threshold */
+input[type="range"].nocturne-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].nocturne-range:focus-visible {
+  outline: 2px solid #e11d48;
+  outline-offset: 4px;
+  border-radius: 9999px;
+}
+
+input[type="range"].nocturne-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="range"].nocturne-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #f4f4f6;
+  margin-top: -4px;
+  box-shadow: 0 0 10px rgba(225, 29, 72, 0.55);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+input[type="range"].nocturne-range:hover::-webkit-slider-thumb {
+  transform: scale(1.22);
+  background: #ffffff;
+}
+
+input[type="range"].nocturne-range::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="range"].nocturne-range::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: none;
+  border-radius: 9999px;
+  background: #f4f4f6;
+  box-shadow: 0 0 10px rgba(225, 29, 72, 0.55);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Thin discreet dark scrollbar */
+.nocturne-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.nocturne-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.nocturne-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+.nocturne-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Subtle film grain background texture */
+.vinyl-grain-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Dialog backdrop styling */
+dialog.nocturne-dialog::backdrop {
+  background: rgba(4, 4, 6, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+/* Tactile kraft cardboard grain overlay (uses ::before so Tailwind bg-gradient-* stays intact) */
+.kraft-paper-surface {
+  position: relative;
+}
+
+.kraft-paper-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 232, 200, 0.04) 0px,
+      rgba(255, 232, 200, 0.04) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.06) 0px,
+      rgba(0, 0, 0, 0.06) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Sleeve gliding from center turntable into the left paper box when paused */
+@keyframes sleeve-file-left {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  38% {
+    opacity: 0.92;
+    transform: translate3d(-16vw, -22px, 0) scale(0.72) rotate(-7deg);
+  }
+  78% {
+    opacity: 0.85;
+    transform: translate3d(-34vw, -8px, 0) scale(0.42) rotate(-12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-38vw, 18px, 0) scale(0.28) rotate(-14deg);
+  }
+}
+
+.animate-sleeve-file-left {
+  animation: sleeve-file-left 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Cardboard lid gentle flutter when receiving a paused LP */
+@keyframes crate-lid-receive {
+  0% {
+    transform: perspective(600px) rotateX(0deg);
+  }
+  35% {
+    transform: perspective(600px) rotateX(46deg);
+  }
+  70% {
+    transform: perspective(600px) rotateX(12deg);
+  }
+  100% {
+    transform: perspective(600px) rotateX(0deg);
+  }
+}
+
+.animate-crate-lid-receive {
+  animation: crate-lid-receive 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top center;
+}
+
+/* Box settle thump when a record lands inside */
+@keyframes crate-box-thump {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  58% {
+    transform: translateY(3px) scale(0.975);
+  }
+  82% {
+    transform: translateY(-1px) scale(1.01);
+  }
+}
+
+.animate-crate-box-thump {
+  animation: crate-box-thump 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-record-spinning {
+    animation-duration: 28s;
+  }
+  .vinyl-transition {
+    transition-duration: 0.01ms !important;
+  }
+  .animate-sleeve-file-left,
+  .animate-crate-lid-receive,
+  .animate-crate-box-thump {
+    animation: none !important;
+  }
+}
